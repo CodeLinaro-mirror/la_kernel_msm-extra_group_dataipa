@@ -37,12 +37,12 @@ endif
 endif
 
 ifeq ($(filter $(CONFIG_ARCH_KHAJE) $(CONFIG_ARCH_MONACO), y), y)
-DATAIPADRVTOP = $(srctree)/../../vendor/qcom/opensource/monaco/dataipa/drivers/platform/msm
-LINUXINCLUDE    += -include $(srctree)/../../vendor/qcom/opensource/monaco/dataipa/config/dataipa_vendor_ipav4.h
-include $(srctree)/../../vendor/qcom/opensource/monaco/dataipa/config/dataipa_GKI_ipav4.conf
+DATAIPADRVTOP = $(srctree)/../msm-google-modules/dataipa/drivers/platform/msm
+LINUXINCLUDE    += -include $(srctree)/../msm-google-modules/dataipa/config/dataipa_vendor_ipav4.h
+include $(srctree)/../msm-google-modules/dataipa/config/dataipa_GKI_ipav4.conf
 ifeq ($(CONFIG_LOCALVERSION), "-gki-consolidate")
-include $(srctree)/../../vendor/qcom/opensource/monaco/dataipa/config/dataipa_GKI_consolidate.conf
-LINUXINCLUDE    += -include $(srctree)/../../vendor/qcom/opensource/monaco/dataipa/config/dataipa_debug.h
+include $(srctree)/../msm-google-modules/dataipa/config/dataipa_GKI_consolidate.conf
+LINUXINCLUDE    += -include $(srctree)/../msm-google-modules/dataipa/config/dataipa_debug.h
 endif
 endif
 
