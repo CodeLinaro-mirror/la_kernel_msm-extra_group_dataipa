@@ -4,7 +4,8 @@ endif
 
 KBUILD_OPTIONS+=KBUILD_DTC_INCLUDE=$(KP_MODULE_ROOT)
 
-all: modules # dtbs
+all:
+	$(MAKE) -C $(KERNEL_SRC) M=$(M) modules $(KBUILD_OPTIONS)
 
 clean:
 	$(MAKE) -C $(KERNEL_SRC) M=$(M) clean
