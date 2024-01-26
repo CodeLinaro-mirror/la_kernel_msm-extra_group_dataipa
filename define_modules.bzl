@@ -1,5 +1,5 @@
 load("//build/bazel_common_rules/dist:dist.bzl", "copy_to_dist_dir")
-load("//msm-kernel:target_variants.bzl", "get_all_variants")
+load("//private/msm-google:target_variants.bzl", "get_all_variants")
 load("//build/kernel/kleaf:kernel.bzl", "ddk_module")
 
 def define_modules(target, variant):
@@ -40,11 +40,11 @@ def define_modules(target, variant):
         local_defines = [
             "GSI_TRACE_INCLUDE_PATH={}/drivers/platform/msm/gsi".format(include_base),
         ],
-        kernel_build = "//msm-kernel:{}".format(kernel_build_variant),
+        kernel_build = "//private/google-modules/soc/msm:msm_kernel_build",
         deps = [
             ":gsi_headers",
             ":include_headers",
-            "//msm-kernel:all_headers",
+            "//private/msm-google:all_headers",
         ],
     )
     mod_list.append("{}_gsim".format(kernel_build_variant))
@@ -196,16 +196,16 @@ def define_modules(target, variant):
             "IPA_TRACE_INCLUDE_PATH={}/drivers/platform/msm/ipa/ipa_v3".format(include_base),
             "RNDIS_TRACE_INCLUDE_PATH={}/drivers/platform/msm/ipa/ipa_clients".format(include_base),
         ],
-        kernel_build = "//msm-kernel:{}".format(kernel_build_variant),
+        kernel_build = "//private/google-modules/soc/msm:msm_kernel_build",
         deps = [
             ":{}_config_headers".format(variant),
             ":gsi_headers",
             ":include_headers",
             ":ipa_headers",
             ":ipa_clients",
-            "//msm-kernel:all_headers",
+            "//private/msm-google:all_headers",
             ":{}_gsim".format(kernel_build_variant),
-            "//vendor/qcom/opensource/monaco/datarmnet-ext/mem:{}_rmnet_mem".format(kernel_build_variant),
+            "//private/msm-google-modules/datarmnet-ext/mem:{}_rmnet_mem".format(kernel_build_variant),
         ],
     )
     mod_list.append("{}_ipam".format(kernel_build_variant))
@@ -218,7 +218,7 @@ def define_modules(target, variant):
         ],
         kconfig = "config/Kconfig",
         defconfig = include_defconfig,
-        kernel_build = "//msm-kernel:{}".format(kernel_build_variant),
+        kernel_build = "//private/google-modules/soc/msm:msm_kernel_build",
         local_defines = [
             "RNDIS_TRACE_INCLUDE_PATH={}/drivers/platform/msm/ipa/ipa_clients".format(include_base),
         ],
@@ -229,7 +229,7 @@ def define_modules(target, variant):
             ":include_headers",
             ":ipa_headers",
             ":ipa_clients",
-            "//msm-kernel:all_headers",
+            "//private/msm-google:all_headers",
         ],
     )
     mod_list.append("{}_ipanetm".format(kernel_build_variant))
@@ -247,7 +247,7 @@ def define_modules(target, variant):
             ],
             kconfig = "config/Kconfig",
             defconfig = include_defconfig,
-            kernel_build = "//msm-kernel:{}".format(kernel_build_variant),
+            kernel_build = "//private/google-modules/soc/msm:msm_kernel_build",
             deps = [
                 ":consolidate_config_headers",
                 ":{}_ipam".format(kernel_build_variant),
@@ -255,7 +255,7 @@ def define_modules(target, variant):
                 ":include_headers",
                 ":ipa_headers",
                 ":ipa_clients",
-                "//msm-kernel:all_headers",
+                "//private/msm-google:all_headers",
                 ":{}_gsim".format(kernel_build_variant),
             ],
         )
