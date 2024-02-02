@@ -1,6 +1,9 @@
 load("//build/bazel_common_rules/dist:dist.bzl", "copy_to_dist_dir")
 load("//private/msm-google:target_variants.bzl", "get_all_variants")
-load("//build/kernel/kleaf:kernel.bzl", "ddk_module")
+load("//build/kernel/kleaf:kernel.bzl",
+    "ddk_module",
+     "kernel_module_group",
+)
 
 def define_modules(target, variant):
     kernel_build_variant = "{}_{}".format(target, variant)
@@ -260,6 +263,14 @@ def define_modules(target, variant):
             ],
         )
         mod_list.append("{}_ipatestm".format(kernel_build_variant))
+
+    kernel_module_group(
+        name = "{}_modules".format(kernel_build_variant),
+        srcs = mod_list,
+        visibility = [
+            "//private/devices/google:__subpackages__",
+        ],
+    )
 
     copy_to_dist_dir(
         name = "{}_modules_dist".format(kernel_build_variant),
