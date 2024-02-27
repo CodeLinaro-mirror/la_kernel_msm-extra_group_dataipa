@@ -1,5 +1,5 @@
 load(":define_modules.bzl", "define_modules")
-load("//build/kernel/kleaf:kernel.bzl", "ddk_headers")
+load("//build/kernel/kleaf:kernel.bzl", "ddk_headers", "ddk_uapi_headers")
 
 define_modules("pineapple", "consolidate")
 
@@ -19,16 +19,36 @@ package(
     ],
 )
 
+filegroup(
+    name = "dataipa_uapi_headers",
+    srcs = glob([
+        "drivers/platform/msm/include/uapi/linux/*.h",
+    ]),
+)
+
 ddk_headers(
     name = "include_headers",
     hdrs = glob([
         "drivers/platform/msm/include/linux/*.h",
-        "drivers/platform/msm/include/uapi/linux/*.h",
-    ]),
+    ]) + [
+        ":dataipa_uapi_headers",
+    ],
     includes = [
         "drivers/platform/msm/include",
         "drivers/platform/msm/include/linux",
         "drivers/platform/msm/include/uapi",
+    ],
+)
+
+ddk_uapi_headers(
+    name = "msm_dataipa_uapi_headers",
+    kernel_build = "//private/google-modules/soc/msm:msm_kernel_build",
+    out = "msm-dataipa-uapi-headers.tar.gz",
+    srcs = [
+        ":dataipa_uapi_headers",
+    ],
+    visibility = [
+        "//private/devices/google:__subpackages__",
     ],
 )
 
